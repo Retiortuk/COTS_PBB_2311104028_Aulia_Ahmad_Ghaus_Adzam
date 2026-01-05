@@ -33,4 +33,13 @@ class TaskService {
     );
     return response.statusCode == 201;
   }
+
+  Future<bool> updateTask(int id, Map<String, dynamic> data) async {
+    final response = await http.patch(
+      Uri.parse('$baseUrl?id=eq.$id'), 
+      headers: _headers,
+      body: jsonEncode(data),
+    );
+    return response.statusCode == 200 || response.statusCode == 204;
+  }
 }
