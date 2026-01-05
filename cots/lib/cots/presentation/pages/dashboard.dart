@@ -5,6 +5,7 @@ import 'package:cots/cots/services/task_service.dart';
 import 'package:cots/cots/presentation/widgets/task_card.dart';
 import 'add_task_page.dart';
 import 'task_detail_page.dart';
+import 'task_list_page.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -38,10 +39,25 @@ class _DashboardPageState extends State<DashboardPage> {
         elevation: 0,
         title: const Text('Tugas Besar', style: AppTextStyles.title),
         actions: [
-          IconButton(
-            icon: Icon(Icons.person, color: AppColors.text),
-            onPressed: () {},
-          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 8.0),
+            child: TextButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const TaskListPage()),
+                ).then((_) => _refreshTasks());
+              },
+              child: const Text(
+                "Daftar Tugas",
+                style: TextStyle(
+                  color: AppColors.primary, 
+                  fontWeight: FontWeight.w600,
+                  fontSize: 14,
+                ),
+              ),
+            ),
+          )
         ],
       ),
       body: FutureBuilder<List<Task>>(
